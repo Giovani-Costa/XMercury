@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas campanhas | XMercury 3</title>
+    <link rel="stylesheet" href="{% static 'campanhas/css/style.css' %}">
+</head>
+
+<body>
+    {% include 'includes/header.html' %}
+    <div class="pagina-campanhas">
+        <div class="conteudo-campanhas">
+            <div class="cabecalho-campanhas">
+                <h1>Campanhas</h1>
+                <!-- <a class="botao-campanha" href="{% url 'campanhas:nova' %}">Cadastrar campanha</a> -->
+                <form method="get" class="formulario-busca">
+                    <input class="campo-formulario" type="search" name="busca" value="{{ termo }}" placeholder="Buscar campanha">
+                    <button class="botao-campanha" type="submit">Buscar</button>
+                </form>
+            </div>
+            {% if campanhas %}
+            <div class="grade-campanhas">
+                {% for campanha in campanhas %}
+                <div class="cartao-campanha" style="display: flex; flex-direction: column; gap: 10px">
+                    <div>
+                        <h2>{{ campanha.nome }}</h2>
+                        <p>{{ campanha.descricao|linebreaksbr }}</p>
+                    </div>
+                    {% if campanha.id not in participacoes %}
+                    <a class="botao-campanha" href="{% url 'campanhas:view' %}?id_campanha={{ campanha.id }}&entrar=true">Entrar</a>
+                    {% else %}
+                    <a class="botao-campanha"
+                        href="{% url 'campanhas:view' %}?id_campanha={{ campanha.id }}">Visualizar</a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="sem-campanhas">Você ainda não participa de nenhuma campanha.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

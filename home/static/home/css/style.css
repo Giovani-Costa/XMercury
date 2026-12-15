@@ -1,0 +1,96 @@
+html,
+body {
+    padding: 0px;
+    margin: 0px;
+    min-height: 100vh;
+    background-color: #eaeef6;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: #00132e;
+}
+
+span,
+ul {
+    font-size: 0px;
+}
+
+p {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 16%;
+} */
+
+.div-botao{
+    display: flex; 
+    flex-direction: row; 
+    justify-content: center; 
+    align-items: center; 
+    align-content: center; 
+    flex-wrap: wrap; 
+    width: 100%; 
+    max-width: 1200px;
+    margin: auto;
+}
+
+.div-botao div {
+    display: flex; 
+    justify-content: center; 
+    flex-direction: column;
+    height: 250px; 
+    width: 250px; 
+    margin-top: 20px; 
+    /* margin-bottom: 20px;  */
+    margin-left: 50px; 
+    margin-right: 50px; 
+    background-color: #00132e;
+    border: 1px solid #00132e;
+    border-radius: 20px;
+}
+
+.div-botao a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-align: center;
+    font-size: 20px;
+}
+
+.div-botao svg {
+    height: 100px;
+    width: 100px;
+}
+
+.traco {
+    height: 0.1px; 
+    width: 97%; 
+    border: 1px solid #727272; 
+    background-color: #727272; 
+    border-radius: 20px; 
+    margin-top: 40px;
+}
+
+.readme {
+    margin-left: 50px; 
+    margin-right: 50px
+}
+
+.readme img {
+    height: 15%;
+    width: 15%;
+}

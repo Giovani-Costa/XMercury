@@ -1,0 +1,114 @@
+html,
+body {
+    padding: 0px;
+    margin: 0px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.caixa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 44px;
+    padding: 34px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.card {
+    width: 500px;
+    height: 480px;
+}
+
+.card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+    border: 2px solid #070707;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.imagem-personagem-vazia {
+    display: flex;
+    width: 100%;
+    height: 400px;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #070707;
+    border-radius: 16px;
+    background: #d7deea;
+    color: #00132e;
+    font-size: 28px;
+}
+
+.card-foot {
+    padding: 6px;
+    font-size: 24px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    color: rgb(0, 0, 0);
+}
+
+.novo-personagem {
+    display: inline-block;
+    margin: 20px 34px 0;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #00132e;
+    color: #fff;
+    text-decoration: none;
+}
+
+.acoes-personagem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.acoes-personagem form {
+    margin: 0;
+}
+
+.botao-personagem {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #00132e;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+.novo-personagem-pagina {
+    display: flex;
+    justify-content: center;
+    padding: 36px 16px;
+}
+
+.novo-personagem-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 28px;
+    border: 1px solid #cbd4e1;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.novo-personagem-card h1 { margin: 0 0 22px; text-align: center; }
+.novo-personagem-card form { display: flex; flex-direction: column; gap: 12px; }
+.novo-personagem-card form p { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.novo-personagem-card label { color: #606977; font-size: 14px; font-weight: bold; }
+.novo-personagem-card input { width: 100%; padding: 10px; border: 1px solid #cbd4e1; border-radius: 6px; font: inherit; }
+.novo-personagem-card button { padding: 10px 16px; border: 0; border-radius: 6px; background: #00132e; color: #fff; cursor: pointer; font: inherit; }
+.novo-personagem-card > a { display: block; margin-top: 18px; color: #00132e; text-align: center; }
+.novo-personagem-card .errorlist { margin: 0; color: #b42332; }

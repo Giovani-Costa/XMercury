@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas campanhas | XMercury 3</title>
+    <link rel="stylesheet" href="{% static 'campanhas/css/style.css' %}">
+</head>
+
+<body>
+    {% include 'includes/header.html' %}
+    <div class="pagina-campanhas">
+        <div class="caixa-campanha">
+            <h1>Entrar na campanha</h1>
+            <p>Escolha qual será seu personagem nessa campanha.</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="mensagem-sucesso">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}    
+                {{ form.personagem }}
+                <button type="submit">Confirmar</button>
+            </form>
+
+            <a href="{% url 'campanhas:view' %}?id_campanha={{ campanha.id }}&entrar=true">Voltar para na campanha</a>
+        </div>
+    </div>
+</body>
+
+</html>

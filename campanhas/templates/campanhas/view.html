@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas campanhas | XMercury 3</title>
+    <link rel="stylesheet" href="{% static 'campanhas/css/style.css' %}">
+</head>
+
+<body>
+    {% include 'includes/header.html' %}
+    
+    <div class="container">
+        <div class="campanha-view-header">
+            <div style="display: flex; justify-content: space-between; flex-direction: columns">
+            <h1 class="campanha-nome">{{ campanha.nome }}</h1>
+            {% if entrar %}
+                <a  href="{% url 'campanhas:entrar' %}?campanha_id={{ campanha.id }}" class="btn-primary">Entrar</a>
+            {% endif %}
+            </div>
+            <p class="campanha-descricao">{{ campanha.descricao }}</p>
+        </div>
+
+
+        {% if campanha.banner %}
+        <div class="banner">
+            <img src="/../static/{{ campanha.banner }}" alt="static/{{ campanha.banner }}">
+        </div>
+        {% endif %}
+
+        {% if tem_personagem %}
+        <div>
+            <h2>Party</h2>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Personagem</th>
+                            <th>HP</th>
+                            <th>PE</th>
+                            <th>LV</th>
+                            <th>RD</th>
+                            <th>T$</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in participacoes %}
+                            {% if p.personagem.hp_atual is None %}
+                            {% else %}
+                            <tr>
+                                {% if request.user.id == p.usuario.id %}
+                                    <th><a href="{% url 'index' %}?id_personagem={{ p.personagem.id }}"><img src="/../static/{{ p.personagem.token }}" alt="{{ p.personagem.nome }}"></a></th>
+                                {% else %}
+                                    <th><img src="/../static/{{ p.personagem.token }}" alt="{{ p.personagem.nome }}"></th>
+                                {% endif %}
+                                <th><div class="barras"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="28" viewBox="0 0 300 28"> <rect x="0" y="0" width="300" height="25" rx="15" fill="#c3e4c4ff"/>
+                                        <rect x="0" y="0" width="{{ p.personagem.hp_barra }}" height="25" rx="15" fill="#47b167ff"/></svg> {{ p.personagem.hp_atual }} / {{ p.personagem.hp }}</div></th>
+                                <th><div class="barras"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="28" viewBox="0 0 300 28"> <rect x="0" y="0" width="300" height="25" rx="15" fill="#a5c2d6ff"/>
+                                        <rect x="0" y="0" width="{{ p.personagem.pe_barra }}" height="25" rx="15" fill="#2e74adff"/></svg> {{ p.personagem.pe_atual }} / {{ p.personagem.pe }}</div></th>
+                                <th>{{ p.personagem.level }}</th>
+                                <th>{{ p.personagem.reducao_de_dano }}</th>
+                                <th>{{ p.personagem.saldo }}</th>
+                            </tr>
+                            {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

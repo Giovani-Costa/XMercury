@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XM3 | Cadastro</title>
+    <link rel="stylesheet" href="{% static 'login/css/style.css' %}">
+    <!-- <link href="https://jsdelivr.net" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"> -->
+</head>
+
+<body>
+    {% include 'includes/header.html' %}
+    <section>
+        <div class="caixa-login">
+            <h2>Cadastro</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="logar">
+                    <div>Cadastrar</div>
+                </button>
+            </form>
+            <p>Já tem uma conta? <a href="{% url 'login' %}">Faça login</a></p>
+        </div>
+    </section>
+</body>
+
+</html>

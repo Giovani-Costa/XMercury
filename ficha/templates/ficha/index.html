@@ -1,0 +1,373 @@
+{% load static %}
+{% load markdownify %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XM3 | {{personagem.nome}} - Ficha</title>
+    <link rel="stylesheet" href="{% static 'ficha/css/style.css' %}">
+</head>
+<!-- <style>
+    body {
+        background-image: url("{% static 'icons/fundonovo.png' %}");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+    }
+</style> -->
+{% include 'includes/header.html' %}
+
+<body>
+    {% if request.user.id == personagem.usuario.id or request.user.is_superuser %}
+    <div class="container">
+        <div class="painel-identidade">
+            <div>
+                <label>NOME</label><br>
+                <input type="text" name="nome" value="{{ personagem.nome }}" readonly>
+            </div>
+            <div>
+                <label>LEVEL</label><br>
+                <input type="text" name="level" value="{{ personagem.level }}" readonly>
+            </div>
+            <div>
+                <label>LEGADO</label><br>
+                <input type="text" name="legado" value="{{ personagem.legado }}" readonly>
+            </div>
+            <div>
+                <label>HERANÇA</label><br>
+                <input type="text" name="heranca" value="{{ personagem.heranca }}" readonly>
+            </div>
+            <div>
+                <label>CLASSE</label><br>
+                <input type="text" name="classe" value="{{ personagem.classe }}" readonly>
+            </div>
+            <div>
+                <label>TRILHA</label><br>
+                <input type="text" name="trilha" value="{{ personagem.trilha }}" readonly>
+            </div>
+        </div>
+    </div><br>
+    <div class="container painel-atributos-pontos">
+        <div class="esquerda">
+            <div class="painel-atributos">
+                <div class="caixa-atributos-topo">FOR<br>
+                    {% if personagem.bonus_forca > 0 %}
+                    <label class="caixa-atributos-numero-bonus">{{ personagem.bonus_forca }}</label>
+                    {% else %}
+                    <label class="caixa-atributos-numero-bonus">{{ personagem.bonus_forca }}</label>
+                    {% endif %}
+                </div>
+                <div class="caixa-atributos-base">PROTEÇÃO<br>
+                    <label class="caixa-atributos-numero-protecao">{{ personagem.protecao_forca }}</label>
+                </div>
+            </div>
+
+            <div class=" painel-atributos">
+                <div class="caixa-atributos-topo">DES<br>
+                    {% if personagem.bonus_destreza > 0 %}
+                    <strong class="caixa-atributos-numero-bonus">{{ personagem.bonus_destreza }}</strong>
+                    {% else %}
+                    <strong class="caixa-atributos-numero-bonus">{{ personagem.bonus_destreza }}</strong>
+                    {% endif %}
+                </div>
+                <div class="caixa-atributos-base">PROTEÇÃO<br>
+                    <strong class="caixa-atributos-numero-protecao">{{ personagem.protecao_destreza }}</strong>
+                </div>
+            </div>
+
+            <div class="painel-atributos">
+                <div class="caixa-atributos-topo">CON<br>
+                    {% if personagem.bonus_constituicao > 0 %}
+                    <strong class="caixa-atributos-numero-bonus">{{ personagem.bonus_constituicao }}</strong>
+                    {% else %}
+                    <strong class="caixa-atributos-numero-bonus">{{ personagem.bonus_constituicao }}</strong>
+                    {% endif %}
+                </div>
+                <div class="caixa-atributos-base">PROTEÇÃO<br>
+                    <strong class="caixa-atributos-numero-protecao">{{ personagem.protecao_constituicao }}</strong>
+                </div>
+            </div>
+
+            <div class="painel-atributos">
+                <div class="caixa-atributos-topo">INT<br>
+                    {% if personagem.bonus_inteligencia > 0 %}
+                    <strong class="caixa-atributos-numero-bonus">{{ personagem.bonus_inteligencia }}</strong>
+                    {% else %}
+                    <strong class="caixa-atributos-numero-protecao">{{ personagem.bonus_inteligencia }}</strong>
+                    {% endif %}
+                </div>
+                <div class="caixa-atributos-base">PROTEÇÃO<br>
+                    <strong class="caixa-atributos-numero-protecao">{{ personagem.protecao_inteligencia }}</strong>
+                </div>
+            </div>
+
+            <div class="painel-atributos">
+                <div class="caixa-atributos-topo">SAB<br>
+                    {% if personagem.bonus_sabedoria > 0 %}
+                    <strong class="caixa-atributos-numero-bonus">{{ personagem.bonus_sabedoria }}</strong>
+                    {% else %}
+                    <strong class="caixa-atributos-numero-bonus">{{ personagem.bonus_sabedoria }}</strong>
+                    {% endif %}
+                </div>
+                <div class="caixa-atributos-base">PROTEÇÃO<br>
+                    <strong class="caixa-atributos-numero-protecao">{{ personagem.protecao_sabedoria }}</strong>
+                </div>
+            </div>
+
+            <div class="painel-atributos">
+                <div class="caixa-atributos-topo">CAR<br>
+                    {% if personagem.bonus_carisma > 0 %}
+                    <strong class="caixa-atributos-numero-bonus">{{ personagem.bonus_carisma }}</strong>
+                    {% else %}
+                    <strong class="caixa-atributos-numero-bonus">{{ personagem.bonus_carisma }}</strong>
+                    {% endif %}
+                </div>
+                <div class="caixa-atributos-base">PROTEÇÃO<br>
+                    <strong class="caixa-atributos-numero-protecao">{{ personagem.protecao_carisma }}</strong>
+                </div>
+            </div>
+
+        </div>
+        <div class="direita">
+            <div class="painel-pontos">
+                <div class="painel-pontos-texto">SALDO</div>
+                <div class="painel-pontos-numero">{{ personagem.saldo }}</div>
+            </div>
+            <div class="painel-pontos">
+                <div class="painel-pontos-texto">BÔNUS DE PROFICIÊNCIA</div>
+                <div class="painel-pontos-numero">{{ personagem.bonus_de_proficiencia }}</div>
+            </div>
+            <div class="painel-pontos">
+                <div class="painel-pontos-texto">REDUÇÃO DE DANO</div>
+                <div class="painel-pontos-numero">{{ personagem.reducao_de_dano }}</div>
+            </div>
+            <div class="painel-pontos">
+                <div class="painel-pontos-texto">PONTOS DE CATARSE</div>
+                <div class="painel-pontos-numero">{{ personagem.catarse }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="container imagem">
+        <img src="/static/{{ personagem.imagem }}" alt="{{ personagem.nome }}">
+    </div>
+
+    <div class="painel-centro">
+        <div class="painel-esquerda-meio">
+            PERÍCIAS
+            {% for pp in personagempericia.values %}
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; flex-direction: row; width: 100%;"
+                class="tooltip-row">
+                {% if pp.bonus > 0 %}
+                <div class="pontos-de-sombra-ponto-preenchido" style="width: 20px; height: 20px;"></div>
+                {% else %}
+                <div class="pontos-de-sombra-ponto-negativo" style="width: 20px; height: 20px;"></div>
+                {% endif %}
+                <div class="pericia-item">
+                    {{ pp.pericia.nome }}
+                    <span class="tooltiptext">{{ pp.pericia.descricao|markdownify }}</span>
+                </div>
+                <div class="pericia-box-bonus">
+                    {% if pp.bonus >= 0 %}
+                    +{{ pp.bonus }}
+                    {% elif pp.bonus < 0 %} -{{ pp.bonus }} {% endif %} </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="painel-centro-meio">
+                <div class="pontos-de-vida-enfase">
+                    <div class="pontos-de-vida-enfase-texto">
+                        <div>PONTOS DE VIDA</div>
+                        <div>TOTAL: {{personagem.hp}}</div>
+                    </div>
+                    <div style="display: flex; justify-content: center; align-items: center;">
+                        <svg viewBox="0 0 100 65" class="gauge-svg">
+                            <path d="M 10 55 A 40 40 0 0 1 90 55" fill="none" stroke="#cbd5e1" stroke-width="2.5"
+                                stroke-linecap="round" />
+                            <path id="hp_gauge_fill" d="M 10 55 A 40 40 0 0 1 90 55" fill="none" stroke="#1b263b"
+                                stroke-width="2.5" stroke-linecap="round" stroke-dasharray="125.66"
+                                stroke-dashoffset="{{ hp_velocimetro_deslocamento }}"
+                                style="transition: stroke-dashoffset 0.5s ease;" />
+                            <g id="hp_gauge_dot_group" class="gauge-dot-group"
+                                style="transform: rotate({{ hp_velocimetro_rotacao }}deg);">
+                                <circle cx="90" cy="55" r="3.5" fill="#1b263b" />
+                            </g>
+                            <text x="50" y="32" class="gauge-lbl" text-anchor="middle">ATUAL</text>
+                            <text x="50" y="55" class="gauge-val" id="hp_atual_center" text-anchor="middle">
+                                {{ personagem.hp_atual }}</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="pontos-de-vida-enfase">
+                    <div class="pontos-de-vida-enfase-texto">
+                        <div>PONTOS DE ÊNFASE</div>
+                        <div>TOTAL: {{personagem.pe}}</div>
+                    </div>
+                    <div style="display: flex; justify-content: center; align-items: center;">
+                        <svg viewBox="0 0 100 65" class="gauge-svg">
+                            <path d="M 10 55 A 40 40 0 0 1 90 55" fill="none" stroke="#cbd5e1" stroke-width="2.5"
+                                stroke-linecap="round" />
+                            <path id="hp_gauge_fill" d="M 10 55 A 40 40 0 0 1 90 55" fill="none" stroke="#1b263b"
+                                stroke-width="2.5" stroke-linecap="round" stroke-dasharray="125.66"
+                                stroke-dashoffset="{{ pe_velocimetro_deslocamento }}"
+                                style="transition: stroke-dashoffset 0.5s ease;" />
+                            <g id="hp_gauge_dot_group" class="gauge-dot-group"
+                                style="transform: rotate({{ pe_velocimetro_rotacao }}deg);">
+                                <circle cx="90" cy="55" r="3.5" fill="#1b263b" />
+                            </g>
+                            <text x="50" y="32" class="gauge-lbl" text-anchor="middle">ATUAL</text>
+                            <text x="50" y="55" class="gauge-val" id="hp_atual_center" text-anchor="middle">
+                                {{ personagem.pe_atual }}</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="pontos-de-sombra">
+                    PONTOS DE SOMBRA
+                    <div>
+                        {{ pontos_de_sombra }}
+                    </div>
+                </div>
+                <div class="inventario">
+                    <div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ITEM</th>
+                                    <th>VOL</th>
+                                    <th>T$</th>
+                                    <th>QTD</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for inventario in personagem.inventario_set.all %}
+                                <tr class="tooltip-row">
+                                    <td>{{ inventario.item.nome }} <span
+                                            class="tooltiptext">{{inventario.item.descricao|markdownify }}</span></td>
+                                    <td>{{ inventario.item.volume }}</td>
+                                    <td>{{ inventario.item.preco }}</td>
+                                    <td>{{ inventario.quantidade }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <div class="inventario-volume-texto">
+                            VOLUME TOTAL: {{ personagem.volume_atual}}/{{personagem.limite_volume }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="painel-direita-meio">
+                <div class="melancolia">
+                    MELANCOLIA
+                    <p>{{ personagem.melancolia|markdownify }}</p>
+                </div>
+                <div class="passivas-talentos">
+                    PASSIVAS
+                    {% if personagem.passivas.count > 0 %}
+                    {% for passiva in personagem.passivas.all %}
+                    <div class="passivas-talentos-caixa">
+                        <div class="passivas-talentos-nome">
+                            <bold>{{ passiva.nome }}</bold>
+                        </div>
+                        <div class="passivas-talentos-descricao">{{ passiva.descricao|markdownify }}</div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p>
+                        <bold>{{personagem.apelido}}</bold> não possui nenhuma passiva.
+                    </p>
+                    {% endif %}
+                </div>
+                <div class="passivas-talentos">
+                    TALENTOS
+                    {% if personagem.talentos.count > 0 %}
+                    {% for talento in personagem.talentos.all %}
+                    <div class="passivas-talentos-caixa">
+                        <div class="passivas-talentos-nome">
+                            <bold>{{ talento.nome }}</bold>
+                        </div>
+                        <div class="passivas-talentos-descricao">{{ talento.descricao|markdownify }}</div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p>
+                        <bold>{{personagem.apelido}}</bold> não possui nenhum talento.
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="painel-inferior">
+            {% if personagemskills %}
+            {% for skill in personagemskills.values %}
+            <div class="skill-header">
+                <div class="skill-header-execucao">
+                    <img src="/static/icons/{{ skill.skill.execucao }}.png" alt="{{ skill.skill.execucao }}">
+                    <div>{{ skill.skill.nome }}</div>
+                    <div>{{ skill.skill.custo }} PE</div>
+                </div>
+            </div>
+            <div class="skill-descritores">
+                {% for d in skill.skill.descritores.values %}
+                <div class="skill-descritor">{{ d.nome }}</div>
+                {% endfor %}
+            </div>
+            <div class="skill-body">
+                <div class="skill-body-esquerda">
+                    {% if skill.skill.alcance %}
+                    <div class="skill-atributo"><b>Alcance:</b> {{ skill.skill.alcance|markdownify }}</div>
+                    {% endif %}
+                    {% if skill.skill.alvo %}
+                    <div class="skill-atributo"><b>Alvo:</b> {{ skill.skill.alvo|markdownify }}</div>
+                    {% endif %}
+                </div>
+                <div class="skill-body-direita">
+                    {% if skill.skill.duracao %}
+                    <div class="skill-atributo"><b>Duração:</b> {{ skill.skill.duracao|markdownify }}</div>
+                    {% endif %}
+                    {% if skill.skill.gatilho %}
+                    <div class="skill-atributo"><b>Gatilho:</b> {{ skill.skill.gatilho|markdownify }}</div>
+                    {% endif %}
+                    {% if skill.carga %}
+                    <div class="skill-atributo"><b>Carga:</b> {{ skill.carga|markdownify }}</div>
+                    {% endif %}
+                </div>
+                <div class="skill-body-abaixo">
+                    {% if skill.skill.ataque %}
+                    <div class="skill-atributo"><b>Ataque:</b> {{ skill.skill.ataque|markdownify }}</div>
+                    {% endif %}
+                    {% if skill.skill.acerto %}
+                    <div class="skill-atributo"><b>Acerto:</b> {{ skill.skill.acerto|markdownify }}</div>
+                    {% endif %}
+                    {% if skill.skill.efeito %}
+                    <div class="skill-atributo"><b>Efeito:</b> {{ skill.skill.efeito|markdownify }}</div>
+                    {% endif %}
+                    {% if skill.skill.erro %}
+                    <div class="skill-atributo"><b>Erro:</b> {{ skill.skill.erro|markdownify }}</div>
+                    {% endif %}
+                    {% if skill.skill.especial %}
+                    <div class="skill-atributo"><b>Especial:</b> {{ skill.skill.especial|markdownify }}</div>
+                    {% endif %}
+                </div>
+                {% for modificador in skill.skill.modificadores.values %}
+                <div class="skill-modificadores">
+                    <div class="modificadores-header">
+                        <img src="/static/icons/{{ modificador.execucao }}.png"
+                            alt="/static/icons/{{ modificador.execucao }}.png"> {{ modificador.custo }}
+                        {{modificador.custo_tipo|upper }} [{{ modificador.tipo }}]
+                    </div>
+                    <div class="modificadores-body">
+                        {{ modificador.descricao|markdownify }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            {% endif %}
+        </div>
+        {% endif %}
+</body>
+
+</html>

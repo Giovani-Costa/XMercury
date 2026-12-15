@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas campanhas | XMercury 3</title>
+    <link rel="stylesheet" href="{% static 'campanhas/css/style.css' %}">
+</head>
+
+<body>
+    {% include 'includes/header.html' %}
+    <div class="pagina-campanhas">
+        <div class="conteudo-campanhas">
+            <div class="cabecalho-campanhas">
+                <h1>Minhas campanhas</h1>
+                <a class="botao-campanha" href="{% url 'campanhas:nova' %}">Cadastrar campanha</a>
+            </div>
+            {% if campanhas %}
+            {% for campanha in campanhas %}
+            <div class="grade-campanhas campanha-link">
+                <div class="cartao-campanha" style="display: flex; flex-direction: column; gap: 10px">
+                    <a href="{% url 'campanhas:view' %}?id_campanha={{ campanha.id }}" class="campanha-link">
+                        <div>
+                            <h2>{{ campanha.nome }}</h2>
+                            <p>{{ campanha.descricao|linebreaksbr }}</p>
+                        </div>
+                    </a>
+                    {% if campanha.id in campanhas_mestre %}
+                    <div>
+                        <a class="botao-campanha" href="{% url 'campanhas:nova' %}?modo=editar&amp;id_campanha={{ campanha.id }}">Editar</a>
+                        <form method="post" style="display: inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="id_campanha" value="{{ campanha.id }}">
+                            <button class="botao-campanha" type="submit">Excluir</button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+                <p class="sem-campanhas">Você ainda não participa de nenhuma campanha.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if edicao %}Editar{% else %}Nova{% endif %} personagem | XMercury 3</title>
+    <link rel="stylesheet" href="{% static 'personagens/css/style.css' %}">
+</head>
+
+<body>
+    {% include 'includes/header.html' %}
+    <main class="pagina-campanha">
+        <section class="caixa-campanha">
+            <p class="etapa-atual">Etapa {{ etapa }} de {{ total_etapas }}</p>
+            <div class="progresso" aria-label="Etapa {{ etapa }} de {{ total_etapas }}">
+                {% for numero in etapas_progresso %}
+                <span class="{% if numero == etapa %}ativa{% elif numero < etapa %}concluida{% endif %}"></span>
+                {% endfor %}
+            </div>
+
+            <h1>{{ titulo_etapa }}</h1>
+            {% if etapa == 1 %}
+            {% if edicao %}
+            <p class="orientacao">Altere as informações narrativas da personagem.</p>
+            {% else %}
+            <p class="orientacao">Preencha as informações narrativas da personagem.</p>
+            {% endif %}
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data" class="formulario-campanha">
+                {% csrf_token %}
+                <input type="hidden" name="etapa" value="{{ etapa }}">
+
+                {% if etapa == 3 %}
+                {{ form.errors }}
+                <div class="atributos-tabela">
+                    <strong>Atributo</strong><strong>Proteção</strong><strong>Bônus</strong>
+                    <label for="{{ form.protecao_forca.id_for_label }}">Força</label>{{ form.protecao_forca }}{{
+                    form.bonus_forca }}
+                    <label for="{{ form.protecao_destreza.id_for_label }}">Destreza</label>{{ form.protecao_destreza
+                    }}{{ form.bonus_destreza }}
+                    <label for="{{ form.protecao_constituicao.id_for_label }}">Constituição</label>{{
+                    form.protecao_constituicao }}{{ form.bonus_constituicao }}
+                    <label for="{{ form.protecao_inteligencia.id_for_label }}">Inteligência</label>{{
+                    form.protecao_inteligencia }}{{ form.bonus_inteligencia }}
+                    <label for="{{ form.protecao_sabedoria.id_for_label }}">Sabedoria</label>{{ form.protecao_sabedoria
+                    }}{{ form.bonus_sabedoria }}
+                    <label for="{{ form.protecao_carisma.id_for_label }}">Carisma</label>{{ form.protecao_carisma }}{{
+                    form.bonus_carisma }}
+                </div>
+                {% else %}
+                {{ form.as_p }}
+                {% endif %}
+
+                <div class="acoes-formulario">
+                    {% if etapa > 1 %}
+                    <a class="botao botao-secundario"
+                        href="{% url 'personagens:novo' %}?etapa={{ etapa_anterior }}">Voltar</a>
+                    {% endif %}
+                    <button class="botao botao-principal" type="submit">
+                        {% if etapa == total_etapas %}Concluir{% else %}Continuar{% endif %}
+                    </button>
+                </div>
+            </form>
+            <a class="voltar-inicio" href="/home/">Voltar para a página inicial</a>
+        </section>
+    </main>
+</body>
+
+</html>

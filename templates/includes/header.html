@@ -1,0 +1,97 @@
+{% load static %}
+
+<style>
+    header {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 56px;
+        background-color: #00132e;
+        box-sizing: border-box;
+    }
+
+    .logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        display: block;
+        width: auto;
+    }
+
+    .logo img {
+        display: block;
+        height: 46px;
+        width: auto;
+    }
+
+    .header-actions {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 16px;
+        width: auto;
+    }
+
+    .header-actions > div,
+    .header-actions form {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        margin: 0;
+    }
+
+    .btn-primary {
+    display: inline-block;
+    padding: 6px 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #ffffff;
+    background-color: #007bff; /* Azul clássico do Bootstrap 4 */
+    border: 1px solid #007bff;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    }
+
+    .btn-primary:hover {
+    background-color: #0069d9;
+    border-color: #0062cc;
+    }
+</style>
+
+<header>
+    <div class="logo">
+        <a href="/home"><img src="{% static 'icons/xmercury_header.png' %}" alt="XM3"></a>
+    </div>
+    <div class="header-actions">
+    {% if request.user.is_authenticated %}
+        <div style="color: #ffffff">Olá, {{ request.user.username }}</div>
+        <div>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-primary">Sair</button>
+            </form>
+        </div>
+    {% else %}
+        {% if request.path != '/login/' and request.path != '/registro/' %}
+            <div>
+                <a href="../login/" class="btn-primary">Login</a>
+            </div>
+            <div>
+                <a href="../registro/" class="btn-primary">Registrar</a>
+            </div>
+        {% endif %}
+    {% endif %}
+    </div>
+</header>

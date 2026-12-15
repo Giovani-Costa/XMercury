@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if edicao %}Editar{% else %}Nova{% endif %} campanha | XMercury 3</title>
+    <link rel="stylesheet" href="{% static 'campanhas/css/style.css' %}">
+</head>
+
+<body>
+    {% include 'includes/header.html' %}
+    <main class="pagina-campanhas">
+        <section class="caixa-campanha">
+            <h1>{% if edicao %}Editar campanha{% else %}Nova campanha{% endif %}</h1>
+            <p>{% if edicao %}Altere os dados da campanha.{% else %}Preencha os dados para cadastrar uma campanha.{% endif %}</p>
+
+            <form method="post" class="formulario-campanha">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">{% if edicao %}Salvar alterações{% else %}Salvar campanha{% endif %}</button>
+            </form>
+
+            <a href="/home/">Voltar para a página inicial</a>
+        </section>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XMercury 3</title>
+    <link rel="stylesheet" href="{% static 'personagens/css/style.css' %}">
+    <!-- <link href="https://jsdelivr.net" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"> -->
+</head>
+<!-- <style>
+    body {
+        background-image: url("{% static 'icons/fundonovo.png' %}");
+    }
+</style> -->
+
+<body>
+    {% include 'includes/header.html' %}
+    <a class="novo-personagem" href="{% url 'personagens:novo' %}">Novo personagem</a>
+    <div class="caixa">
+        {% if personagens %}
+        {% for p in personagens %}
+        {% if p.usuario.id == user or user == 1 %}
+        <div class="card">
+            <div class="card-img">
+                <a href="/ficha?id_personagem={{ p.id }}">
+                    {% if p.imagem %}
+                    <img src="/static/{{ p.imagem }}" alt="{{ p.apelido }}">
+                    {% else %}
+                    <div class="imagem-personagem-vazia">{{ p.apelido }}</div>
+                    {% endif %}
+                </a>
+                <div class="card-foot">
+                    Ficha: {{ p.apelido }}
+                </div>
+                {% if p.usuario_id == user %}
+                <div class="acoes-personagem">
+                    <a class="botao-personagem" href="{% url 'personagens:novo' %}?modo=editar&amp;id_personagem={{ p.id }}">Editar</a>
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="id_personagem" value="{{ p.id }}">
+                        <button class="botao-personagem" type="submit">Excluir</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+    </div>
+</body>
+
+</html>
