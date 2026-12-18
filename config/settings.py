@@ -95,6 +95,7 @@ INSTALLED_APPS = [
     'home',
     'personagens',
     'campanhas',
+    'salas_interativas',
 ]
 
 MIDDLEWARE = [

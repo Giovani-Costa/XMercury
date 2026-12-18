@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Forja — XMercury</title>
+  <link rel="stylesheet" href="{% static 'salas_interativas/css/forja.css' %}" />
+</head>
+<body>
+
+  <div class="scene" id="scene">
+    <div class="bg-layer" id="bg-layer">
+      <video id="bg-video" autoplay muted loop playsinline poster="{% static 'background/forja.png' %}">
+        <source src="{% static 'videos/forja_animada.mp4' %}" type="video/mp4" />
+      </video>
+
+      <!-- Pontos interativos (Point & Click) -->
+      <div
+        class="hotspot hotspot-prateleira"
+        title="Prateleira"
+        data-bg="{% static 'background/prateleira.png' %}"
+      ></div>
+    </div>
+
+    <div class="fire-glow"></div>
+    <canvas id="embers-canvas"></canvas>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Subtela Point & Click -->
+  <div class="subscreen" id="subscreen">
+    <button class="back-btn" id="back-btn">← Voltar</button>
+    <img class="subscreen-bg" id="subscreen-img" src="" alt="Subtela" />
+  </div>
+
+  <button
+    class="audio-toggle"
+    id="audio-toggle"
+    title="Ativar / Silenciar som"
+    data-hammer-src="{% static 'sfx/hammer.mp3' %}"
+    data-quenching-src="{% static 'sfx/quenching.mp3' %}"
+  >🔇</button>
+
+  <script src="{% static 'salas_interativas/js/forja.js' %}"></script>
+</body>
+</html>

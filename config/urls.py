@@ -13,6 +13,7 @@ urlpatterns = [
     path('login/', CustomLoginView.as_view(), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('home/', view_home),
+    path('salas_interativas/', include('salas_interativas.urls')),
     path('personagens/', include('personagens.urls')),
     path('campanhas/', include('campanhas.urls')),
 ]
