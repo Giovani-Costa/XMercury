@@ -1,13 +1,16 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A Forja — XMercury</title>
   <link rel="stylesheet" href="{% static 'salas_interativas/css/forja.css' %}" />
 </head>
+
 <body>
+  {% include 'includes/header.html' %}
 
   <div class="scene" id="scene">
     <div class="bg-layer" id="bg-layer">
@@ -16,11 +19,32 @@
       </video>
 
       <!-- Pontos interativos (Point & Click) -->
-      <div
-        class="hotspot hotspot-prateleira"
-        title="Prateleira"
-        data-bg="{% static 'background/prateleira.png' %}"
-      ></div>
+      <a class="hotspot hotspot-fornalha" title="Fornalha" href="{% url 'salas_interativas:sala' %}?sala=fornalha">
+        <svg class="hotspot-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 100,14 100,92 0,100" />
+        </svg>
+      </a>
+      <div class="hotspot hotspot-prateleira" title="Prateleira" data-bg="{% static 'background/prateleira.png' %}">
+        <svg class="hotspot-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 100,14 100,94 0,100" />
+        </svg>
+      </div>
+      <div class="hotspot hotspot-bigorna" title="Bigorna" data-bg="{% static 'background/bigorna.png' %}">
+        <svg class="hotspot-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 100,0 100,100 0,100" />
+        </svg>
+      </div>
+      <div class="hotspot hotspot-maquina-polimento" title="Máquina de Polimento"
+        data-bg="{% static 'background/maquina_de_polimento.png' %}">
+        <svg class="hotspot-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 26,0 26,30 100,38 100,100 0,100" />
+        </svg>
+      </div>
+      <div class="hotspot hotspot-mesa" title="Mesa" data-bg="{% static 'background/mesa.png' %}">
+        <svg class="hotspot-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,20 100,0 100,100 0,90" />
+        </svg>
+      </div>
     </div>
 
     <div class="fire-glow"></div>
@@ -34,14 +58,12 @@
     <img class="subscreen-bg" id="subscreen-img" src="" alt="Subtela" />
   </div>
 
-  <button
-    class="audio-toggle"
-    id="audio-toggle"
-    title="Ativar / Silenciar som"
-    data-hammer-src="{% static 'sfx/hammer.mp3' %}"
-    data-quenching-src="{% static 'sfx/quenching.mp3' %}"
-  >🔇</button>
+  <button class="audio-toggle" id="audio-toggle" title="Ativar / Silenciar som"
+    data-hammer-src="{% static 'sfx/hammer.mp3' %}" data-quenching-src="{% static 'sfx/quenching.mp3' %}"
+    data-som-ativo="{{ som_ativo|yesno:'true,false' }}" data-som-url="{% url 'salas_interativas:atualizar_som' %}"
+    data-csrf-token="{{ csrf_token }}">{% if som_ativo %}🔊{% else %}🔇{% endif %}</button>
 
   <script src="{% static 'salas_interativas/js/forja.js' %}"></script>
 </body>
+
 </html>

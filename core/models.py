@@ -27,7 +27,6 @@ class Custo(models.TextChoices):
     PC = "pc", "Ponto de Catarse"
 
 class Atributo(models.TextChoices):
-    BONUS_DE_PROFICIENCIA = "PRO", "Bônus de Proficiência"
     FORCA = "FOR", "Força"
     DESTREZA = "DES", "Destreza"
     CONSTITUICAO = "CON", "Constituição"

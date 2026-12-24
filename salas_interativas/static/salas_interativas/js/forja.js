@@ -95,10 +95,12 @@ if (backBtn) {
 
 // Sistema de Áudio Ambiente
 let audioCtx = null;
-let isMuted = true;
 const audioBtn = document.getElementById('audio-toggle');
-const hammerSrc = audioBtn.dataset.hammerSrc;
-const quenchingSrc = audioBtn.dataset.quenchingSrc;
+let isMuted = audioBtn ? audioBtn.dataset.somAtivo !== 'true' : true;
+const hammerSrc = audioBtn ? audioBtn.dataset.hammerSrc : '';
+const quenchingSrc = audioBtn ? audioBtn.dataset.quenchingSrc : '';
+const somUrl = audioBtn ? audioBtn.dataset.somUrl : '';
+const csrfToken = audioBtn ? audioBtn.dataset.csrfToken : '';
 
 function createNoiseBuffer(ctx, seconds = 2) {
   const bufferSize = ctx.sampleRate * seconds;
@@ -148,7 +150,7 @@ function playQuenching() {
   sfx.play().catch(() => {});
 }
 
-function toggleAudio() {
+function initAudioEngine() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const masterGain = audioCtx.createGain();
@@ -159,18 +161,52 @@ function toggleAudio() {
     setInterval(playHammerBurst, 15000);
     setInterval(playQuenching, 30000);
   }
+}
 
-  isMuted = !isMuted;
+function salvarPreferenciaSom(ativo) {
+  if (!somUrl) return;
+  fetch(somUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRFToken': csrfToken,
+    },
+    body: JSON.stringify({ ativo }),
+  }).catch(() => {});
+}
+
+function atualizarEstadoAudio() {
+  if (!audioBtn) return;
   if (isMuted) {
-    audioCtx.suspend();
+    if (audioCtx) audioCtx.suspend();
     audioBtn.textContent = '🔇';
   } else {
-    audioCtx.resume();
+    initAudioEngine();
+    audioCtx.resume().catch(() => {});
     audioBtn.textContent = '🔊';
   }
 }
 
-audioBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  toggleAudio();
-});
+function toggleAudio() {
+  isMuted = !isMuted;
+  atualizarEstadoAudio();
+  salvarPreferenciaSom(!isMuted);
+}
+
+if (audioBtn) {
+  if (!isMuted) {
+    atualizarEstadoAudio();
+    const desbloquearAutoplay = () => {
+      if (!isMuted && audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    };
+    document.addEventListener('pointerdown', desbloquearAutoplay, { once: true });
+    document.addEventListener('keydown', desbloquearAutoplay, { once: true });
+  }
+
+  audioBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleAudio();
+  });
+}
